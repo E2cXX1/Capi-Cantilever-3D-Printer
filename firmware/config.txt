@@ -1,0 +1,134 @@
+# =============================================================================
+#  Capi - Cantilever 3D Printer
+#  Firmware: Smoothieware  (config.txt)  for the MKS SBase V1.3
+# =============================================================================
+#  Put this file in the ROOT of a FAT32 (MBR) microSD card, insert it into the
+#  board and reset.  Full procedure: firmware/README.md
+#
+#  READ BEFORE THE FIRST RUN
+#  -------------------------
+#  * alpha/beta_steps_per_mm = 200 assume the on-board microstepping jumper is
+#    set to 1/32 and that X/Y use 16T GT2 pulleys.
+#        steps_per_mm = motor_steps * microsteps / mm_per_revolution
+#                     = 200 * 32 / 32 = 200   (16T GT2 = 32 mm/rev)
+#  * gamma_steps_per_mm = 800 assumes a T8 lead screw with an 8 mm lead:
+#        200 * 32 / 8 = 800
+#    If your Z uses a different screw, recompute this value.
+#  * Currents (alpha/beta/gamma = 0.6 A, extruder = 0.9 A) are a safe starting
+#    point for NEMA 17 motors.  Adjust to your motors - see docs/calibration.md
+# =============================================================================
+
+# --- Basic motion ------------------------------------------------------------
+default_feed_rate                            3000            # mm/min
+default_seek_rate                            3000            # mm/min
+mm_per_arc_segment                           0.0
+mm_max_arc_error                             0.01
+acceleration                                 800             # mm/s^2
+junction_deviation                           0.04
+
+# --- Steps per mm ------------------------------------------------------------
+alpha_steps_per_mm                           200             # X - 16T GT2 @ 1/32
+beta_steps_per_mm                            200             # Y - 16T GT2 @ 1/32
+gamma_steps_per_mm                           800             # Z - T8 lead screw, 8 mm lead @ 1/32
+
+# --- Maximum speeds ----------------------------------------------------------
+x_axis_max_speed                             15000           # mm/min
+y_axis_max_speed                             15000           # mm/min
+z_axis_max_speed                             4000            # mm/min
+
+# --- Stepper drivers (on-board, MKS SBase V1.3) ------------------------------
+alpha_step_pin                               2.0
+alpha_dir_pin                                0.5
+alpha_en_pin                                 0.4
+alpha_current                                0.6             # A
+alpha_max_rate                               15000.0
+
+beta_step_pin                                2.1
+beta_dir_pin                                 0.11
+beta_en_pin                                  0.10
+beta_current                                 0.6             # A
+beta_max_rate                                15000.0
+
+gamma_step_pin                               2.2
+gamma_dir_pin                                0.20
+gamma_en_pin                                 0.19
+gamma_current                                0.6             # A
+gamma_max_rate                               4000.0
+
+# --- Extruder ----------------------------------------------------------------
+extruder.hotend.enable                       true
+extruder.hotend.steps_per_mm                 200
+extruder.hotend.acceleration                 1000
+extruder.hotend.max_speed                    50
+extruder.hotend.step_pin                     2.3
+extruder.hotend.dir_pin                      0.22
+extruder.hotend.en_pin                       0.21
+delta_current                                0.9             # A
+
+# --- Hotend : thermistor TH2 (0.24) / heater on Heater1 (2.7) ----------------
+temperature_control.hotend.enable            true
+temperature_control.hotend.thermistor_pin    0.24            # TH2 connector
+temperature_control.hotend.heater_pin        2.7             # Heater1 / E0 terminal
+temperature_control.hotend.thermistor        EPCOS100K       # 100k NTC (Ender-3 type)
+temperature_control.hotend.set_m_code        104
+temperature_control.hotend.set_and_wait_m_code 109
+temperature_control.hotend.designator        T
+temperature_control.hotend.max_temp          260             # thermal runaway limit
+
+# --- Heated bed 180 x 180 mm : thermistor TH1 (0.23) / heater on BED (2.5) ---
+temperature_control.bed.enable               true
+temperature_control.bed.thermistor_pin       0.23            # TH1 connector
+temperature_control.bed.heater_pin           2.5             # BED / H-BED terminal
+temperature_control.bed.thermistor           EPCOS100K       # 100k NTC
+temperature_control.bed.set_m_code           140
+temperature_control.bed.set_and_wait_m_code  190
+temperature_control.bed.designator           B
+temperature_control.bed.max_temp             115
+
+# --- Part cooling fan : FAN terminal (2.4) -----------------------------------
+switch.fan.enable                            true
+switch.fan.input_on_command                  M106
+switch.fan.input_off_command                 M107
+switch.fan.output_pin                        2.4             # FAN terminal
+switch.fan.output_type                       pwm
+
+# --- Hotend heatsink fan, switched on above 50 C (optional) ------------------
+# The fan must be wired to the Heater2 / E1 terminal (2.6).
+# Simplest alternative: wire the heatsink fan straight to the PSU so it runs
+# 100 % of the time, and leave this block commented out.
+# switch.hotend_fan.enable                   true
+# switch.hotend_fan.output_pin               2.6
+# switch.hotend_fan.output_type              digital
+# temperatureswitch.hotend.enable            true
+# temperatureswitch.hotend.designator        T
+# temperatureswitch.hotend.switch            hotend_fan
+# temperatureswitch.hotend.threshold_temp    50.0
+# temperatureswitch.hotend.heatup_poll       15
+# temperatureswitch.hotend.cooldown_poll     60
+
+# --- Endstops -----------------------------------------------------------------
+# X homes to the minimum on the X- connector (pin 1.24).  The switch is mounted
+# 10 mm to the LEFT of the bed, so alpha_min is negative: after "G28 X" the
+# board knows the nozzle is at X = -10, which makes X = 0 the bed's left edge.
+endstops_enable                              true
+alpha_min_endstop                            1.24^
+alpha_homing_direction                       home_to_min
+alpha_min                                    -10
+alpha_max                                    180
+alpha_fast_homing_rate_mm_s                  30
+alpha_slow_homing_rate_mm_s                  5
+alpha_homing_retract_mm                      3
+
+# Y and Z endstops are not wired in this revision.  Replace the matching line
+# with the pin from docs/wiring.md once you install them:
+#   Y- = 1.26    Y+ = 1.27    Z- = 1.28    Z+ = 1.29
+beta_min_endstop                             nc
+beta_max_endstop                             nc
+gamma_min_endstop                            nc
+gamma_max_endstop                            nc
+
+# --- System -------------------------------------------------------------------
+uart0.baud_rate                              115200
+second_usb_serial_enable                     false
+kill_button_enable                           false
+currentcontrol_module_enable                 true

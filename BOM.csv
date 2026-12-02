@@ -1,0 +1,32 @@
+Category,Item,Qty,Spec,Notes
+Electronics,MKS SBase V1.3,1,32-bit LPC1768 controller board,Runs Smoothieware; on-board stepper drivers
+Electronics,24V PSU,1,24 V 150-200 W,Feeds the board, the bed and the hotend
+Electronics,DC-DC step-down LM2596,1,24 V in / 12 V out,Only needed if you use 12 V fans
+Electronics,Endstop switch,1,Mechanical (NO or NC),On the X- connector
+Electronics,Part cooling blower,1,4010 / 5015,Match the duct you print
+Electronics,Hotend heatsink fan,1,3010,24 V preferred; use the buck converter for 12 V
+Electronics,Wires + connectors,1 set,18-22 AWG + JST/Dupont,Motors, thermistors, fans
+Motion,NEMA 17 stepper motor,4,1.8 deg 200 steps/rev,X / Y / Z / extruder
+Motion,MGN9H linear rail,3,Length per axis - see CAD,X / Y / Z
+Motion,T8 lead screw,1,8 mm lead,Length per CAD
+Motion,T8 nut,1,For the T8 lead screw,
+Motion,Coupler 5x8,1,5 mm motor shaft to 8 mm screw,Use a rigid or PU-core coupler on a cantilever Z
+Motion,GT2 belt 6 mm,2,~2 m total,X and Y
+Motion,GT2 pulley 16T,2,5 mm bore,X and Y drive (sets steps/mm = 200 @ 1/32)
+Motion,GT2 idler / tensioner,2,20T,With the printed tensioner
+Motion,Direct drive extruder,1,e.g. BMG-style,Match the toolhead CAD
+Hotend,Hotend,1,Ender-3 type,0.4 mm nozzle
+Hotend,Heater cartridge,1,24 V 40 W,
+Hotend,100k NTC thermistor,1,EPCOS100K,Built into most Ender-3 style hotends
+Bed,Heated bed 180x180 mm,1,24 V ~140 W,
+Bed,100k NTC thermistor,1,EPCOS100K,Dedicated bed thermistor on TH1
+Bed,Magnetic sheet / build surface,1,180x180 mm,
+Bed,Spring + screw leveling kit,1,M3,
+Structure,2020 aluminium extrusion,2,Lengths per CAD,Frame and X beam
+Structure,2040 aluminium extrusion,1,Length per CAD,Z column
+Structure,Corner brackets,4,2020 series,
+Structure,Feet,4,Printed,See CAD/STL
+Structure,T-nuts M3 + M5,1 set,20 series,For the extrusion
+Structure,Screws M3 / M4 / M5,1 set,Per CAD,Plus washers
+Structure,Heat-set inserts M3,1 set,M3x5x4,For the printed parts
+Printed parts,Printed part set,1,See CAD/STL,PETG or ABS recommended

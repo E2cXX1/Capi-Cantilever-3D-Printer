@@ -1,0 +1,11 @@
+# Windows
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# SolidWorks transient / lock files
+~$*
+*.lck
+
+# Firmware artefacts (the board renames firmware.bin to FIRMWARE.CUR itself)
+*.cur
